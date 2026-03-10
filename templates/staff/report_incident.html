@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Report Incident</h3>
+
+<form method="post" class="card p-4">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label>Camera</label>
+
+<select name="camera" class="form-control">
+
+{% for c in cameras %}
+
+<option value="{{c.id}}">{{c.name}} - {{c.location}}</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Incident Type</label>
+
+<select name="incident_type" class="form-control">
+
+<option value="crowd_density">Crowd Density</option>
+<option value="abnormal_movement">Abnormal Movement</option>
+<option value="collapse">Human Collapse</option>
+<option value="fire">Fire / Smoke</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Description</label>
+
+<textarea name="description" class="form-control"></textarea>
+
+</div>
+
+<button class="btn btn-danger">
+Submit Incident
+</button>
+
+</form>
+
+{% endblock %}

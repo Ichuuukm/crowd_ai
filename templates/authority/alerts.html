@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h3 class="fw-bold mb-4">
+🚨 Emergency Alerts Monitoring
+</h3>
+
+
+<!-- ALERT SUMMARY -->
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+
+<div class="card shadow border-0 bg-danger text-white">
+
+<div class="card-body text-center">
+
+<h6>Total Alerts</h6>
+
+<h2>{{alerts|length}}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card shadow border-0 bg-warning text-dark">
+
+<div class="card-body text-center">
+
+<h6>Pending Alerts</h6>
+
+<h2>
+
+{% for a in alerts %}
+{% if a.status == "Pending" %}
+1
+{% endif %}
+{% endfor %}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card shadow border-0 bg-success text-white">
+
+<div class="card-body text-center">
+
+<h6>Resolved Alerts</h6>
+
+<h2>
+
+{% for a in alerts %}
+{% if a.status == "Resolved" %}
+1
+{% endif %}
+{% endfor %}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ALERT TABLE -->
+
+<div class="card shadow border-0">
+
+<div class="card-header bg-dark text-white">
+
+<h5 class="mb-0">🚨 Active Alert List</h5>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-hover align-middle">
+
+<thead class="table-dark">
+
+<tr>
+<th>Camera</th>
+<th>Location</th>
+<th>People</th>
+<th>Alert</th>
+<th>Status</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for a in alerts %}
+
+<tr>
+
+<td>
+
+<i class="bi bi-camera-video text-primary"></i>
+{{a.camera.name}}
+
+</td>
+
+<td>
+
+<i class="bi bi-geo-alt text-danger"></i>
+{{a.camera.location}}
+
+</td>
+
+<td>
+
+<span class="badge bg-danger fs-6">
+{{a.people_count}}
+</span>
+
+</td>
+
+<td>
+
+<span class="badge bg-warning text-dark">
+{{a.alert_type}}
+</span>
+
+</td>
+
+<td>
+
+{% if a.status == "Pending" %}
+
+<span class="badge bg-warning text-dark">
+Pending
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+Resolved
+</span>
+
+{% endif %}
+
+</td>
+
+<td>{{a.created_at}}</td>
+
+<td>
+
+{% if a.status == "Pending" %}
+
+<a href="/authority/resolve/{{a.id}}/" class="btn btn-success btn-sm">
+
+✔ Resolve
+
+</a>
+
+{% else %}
+
+<span class="text-success fw-bold">
+
+✔ Done
+
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="7" class="text-center text-muted">
+
+No alerts available
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

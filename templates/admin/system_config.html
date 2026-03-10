@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h3 class="mb-4">
+<i class="bi bi-gear"></i> System Configuration
+</h3>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="card shadow p-4">
+
+<form method="post">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label>Crowd Density Threshold</label>
+
+<input
+type="number"
+class="form-control"
+name="threshold"
+placeholder="Enter max people limit">
+
+</div>
+
+<div class="mb-3">
+
+<label>Abnormal Movement Detection</label>
+
+<select class="form-control" name="movement">
+
+<option value="on">Enable</option>
+<option value="off">Disable</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Fire / Smoke Detection</label>
+
+<select class="form-control" name="fire">
+
+<option value="on">Enable</option>
+<option value="off">Disable</option>
+
+</select>
+
+</div>
+
+<button class="btn btn-success">
+Save Configuration
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

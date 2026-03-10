@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h2 class="fw-bold mb-4">
+🚨 Emergency Authority Control Center
+</h2>
+
+
+<!-- QUICK STATISTICS -->
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+
+<div class="card shadow border-0 bg-danger text-white">
+
+<div class="card-body text-center">
+
+<h5>Total Active Alerts</h5>
+
+<h2>{{alerts|length}}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card shadow border-0 bg-warning text-dark">
+
+<div class="card-body text-center">
+
+<h5>Pending Alerts</h5>
+
+<h2>
+{% for a in alerts %}
+{% if a.status == "Pending" %}
+1
+{% endif %}
+{% endfor %}
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card shadow border-0 bg-success text-white">
+
+<div class="card-body text-center">
+
+<h5>Resolved Alerts</h5>
+
+<h2>
+{% for a in alerts %}
+{% if a.status == "Resolved" %}
+1
+{% endif %}
+{% endfor %}
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ALERT CONTROL PANEL -->
+
+<div class="card shadow border-0 mb-4">
+
+<div class="card-header bg-dark text-white">
+
+<h5 class="mb-0">🚨 Emergency Control Panel</h5>
+
+</div>
+
+<div class="card-body">
+
+<p class="text-muted">
+
+This dashboard allows emergency authorities to monitor AI detected crowd threats and respond quickly.
+
+</p>
+
+<a href="/authority/alerts/" class="btn btn-danger btn-lg">
+
+🚨 View Emergency Alerts
+
+</a>
+
+</div>
+
+</div>
+
+
+<!-- RECENT ALERTS -->
+
+<div class="card shadow border-0">
+
+<div class="card-header bg-primary text-white">
+
+<h5 class="mb-0">Recent Alerts</h5>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-striped">
+
+<tr>
+<th>Camera</th>
+<th>Location</th>
+<th>People Count</th>
+<th>Status</th>
+<th>Time</th>
+</tr>
+
+{% for a in alerts|slice:":5" %}
+
+<tr>
+
+<td>{{a.camera.name}}</td>
+
+<td>{{a.camera.location}}</td>
+
+<td>
+
+<span class="badge bg-danger">
+
+{{a.people_count}}
+
+</span>
+
+</td>
+
+<td>
+
+{% if a.status == "Pending" %}
+
+<span class="badge bg-warning text-dark">
+Pending
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+Resolved
+</span>
+
+{% endif %}
+
+</td>
+
+<td>{{a.created_at}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+
+</div>
+
+{% endblock %}

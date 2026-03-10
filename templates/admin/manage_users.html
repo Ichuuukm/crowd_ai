@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h3 class="fw-bold">
+<i class="bi bi-people"></i> User Management
+</h3>
+
+<a href="/adminpanel/add-user/" class="btn btn-success">
+<i class="bi bi-person-plus"></i> Add User
+</a>
+
+</div>
+
+
+<!-- SEARCH BAR -->
+
+<div class="card shadow mb-4 p-3">
+
+<input type="text" class="form-control" id="searchUser" placeholder="Search user...">
+
+</div>
+
+
+<!-- USERS TABLE -->
+
+<div class="card shadow p-4">
+
+<table class="table table-hover align-middle" id="userTable">
+
+<thead class="table-dark">
+
+<tr>
+<th>Username</th>
+<th>Role</th>
+<th>Phone</th>
+<th width="150">Actions</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for u in users %}
+
+<tr>
+
+<td>
+
+<i class="bi bi-person-circle text-primary"></i>
+{{u.user.username}}
+
+</td>
+
+
+<td>
+
+{% if u.role == "admin" %}
+<span class="badge bg-danger">Admin</span>
+
+{% elif u.role == "staff" %}
+<span class="badge bg-primary">Staff</span>
+
+{% else %}
+<span class="badge bg-warning text-dark">Authority</span>
+
+{% endif %}
+
+</td>
+
+
+<td>
+
+<i class="bi bi-telephone"></i>
+{{u.phone}}
+
+</td>
+
+
+<td>
+
+<a href="/adminpanel/update-user/{{u.id}}/" class="btn btn-sm btn-primary">
+<i class="bi bi-pencil"></i>
+</a>
+
+<a href="/adminpanel/delete-user/{{u.id}}/" class="btn btn-sm btn-danger">
+<i class="bi bi-trash"></i>
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- SIMPLE SEARCH SCRIPT -->
+
+<script>
+
+const searchInput = document.getElementById("searchUser");
+
+searchInput.addEventListener("keyup", function(){
+
+let filter = searchInput.value.toLowerCase();
+let rows = document.querySelectorAll("#userTable tbody tr");
+
+rows.forEach(row => {
+
+let username = row.cells[0].innerText.toLowerCase();
+
+row.style.display = username.includes(filter) ? "" : "none";
+
+});
+
+});
+
+</script>
+
+{% endblock %}

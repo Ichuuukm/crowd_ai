@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>CCTV Cameras</h3>
+
+<a href="/admin/cameras/add/" class="btn btn-success mb-3">Add Camera</a>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Name</th>
+<th>Location</th>
+<th>Action</th>
+</tr>
+
+{% for c in cameras %}
+
+<tr>
+
+<td>{{c.name}}</td>
+<td>{{c.location}}</td>
+
+<td>
+<a href="/adminpanel/cameras/delete/{{c.id}}/" class="btn btn-danger btn-sm">
+Delete
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
