@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="card shadow border-0">
+
+<div class="card-header bg-primary text-white">
+
+<h5 class="mb-0">
+<i class="bi bi-pencil-square"></i> Edit User
+</h5>
+
+</div>
+
+<div class="card-body">
+
+<form method="post">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label">Username</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="bi bi-person"></i>
+</span>
+
+<input 
+type="text"
+class="form-control"
+name="username"
+value="{{profile.user.username}}"
+disabled>
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Phone</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="bi bi-telephone"></i>
+</span>
+
+<input
+type="text"
+class="form-control"
+name="phone"
+value="{{profile.phone}}"
+placeholder="Enter phone number"
+required>
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">User Role</label>
+
+<select class="form-select" name="role">
+
+<option value="staff" {% if profile.role == "staff" %}selected{% endif %}>
+Monitoring Staff
+</option>
+
+<option value="authority" {% if profile.role == "authority" %}selected{% endif %}>
+Emergency Authority
+</option>
+
+</select>
+
+</div>
+
+<div class="d-flex justify-content-between">
+
+<a href="/adminpanel/users/" class="btn btn-secondary">
+<i class="bi bi-arrow-left"></i> Back
+</a>
+
+<button class="btn btn-primary">
+<i class="bi bi-check-circle"></i> Save Changes
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

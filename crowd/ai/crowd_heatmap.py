@@ -1,10 +1,13 @@
+import os
 import cv2
 import numpy as np
 from ultralytics import YOLO
 
-model = YOLO("yolov8n.pt")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MODEL_PATH = os.path.join(BASE_DIR, "yolov8n.pt")
+model = YOLO(MODEL_PATH)
 
-def run_heatmap(video_source):
+def run_heatmap(video_source, output_path=None, conf=0.10, imgsz=960, iou=0.50):
 
     cap = cv2.VideoCapture(video_source)
 
@@ -17,7 +20,14 @@ def run_heatmap(video_source):
 
         heatmap = np.zeros(frame.shape[:2], dtype=np.float32)
 
-        results = model(frame)
+        results = model(
+            frame,
+            conf=conf,
+            imgsz=imgsz,
+            iou=iou,
+            classes=[0],
+            verbose=False
+        )
 
         for r in results:
 

@@ -38,8 +38,7 @@ urlpatterns = [
 
     # REPORT
     path('adminpanel/report/<int:id>/', views.generate_report, name='generate_report'),
-path('adminpanel/cameras/delete/<int:id>/', views.delete_camera, name='delete_camera'),
-path('authority/resolve/<int:id>/', views.resolve_alert, name='resolve_alert'),
+
     # =========================
     # MONITORING STAFF MODULE
     # =========================
@@ -61,8 +60,10 @@ path('authority/resolve/<int:id>/', views.resolve_alert, name='resolve_alert'),
 
     path('authority/alerts/', views.authority_alerts, name='authority_alerts'),
 
+    path('authority/resolve/<int:id>/', views.resolve_alert, name='resolve_alert'),
+
     path('authority/incident/<int:id>/', views.incident_detail, name='incident_detail'),
 
-    path('authority/resolve/<int:id>/', views.resolve_incident, name='resolve_incident'),
+    path('authority/incident/resolve/<int:id>/', views.resolve_incident, name='resolve_incident'),
 
 ]

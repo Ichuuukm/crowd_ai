@@ -1,9 +1,13 @@
+import os
 import cv2
 from ultralytics import YOLO
 
-model = YOLO("yolov8n.pt")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MODEL_PATH = os.path.join(BASE_DIR, "yolov8n.pt")
+model = YOLO(MODEL_PATH)
 
-def detect_people(video):
+
+def detect_people(video, conf=0.10, imgsz=960, iou=0.50):
 
     cap = cv2.VideoCapture(video)
 
@@ -13,7 +17,14 @@ def detect_people(video):
         if not ret:
             break
 
-        results = model(frame)
+        results = model(
+            frame,
+            conf=conf,
+            imgsz=imgsz,
+            iou=iou,
+            classes=[0],
+            verbose=False
+        )
 
         people_count = 0
 

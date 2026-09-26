@@ -63,13 +63,16 @@ def user_logout(request):
 def admin_dashboard(request):
 
     cameras = Camera.objects.count()
-    incidents = Incident.objects.count()
+    incidents_qs = Incident.objects.all().order_by("-detected_time")
     alerts = Alert.objects.count()
+    people_count = sum(c.people_count for c in Camera.objects.all())
 
     context = {
         "camera_count": cameras,
-        "incident_count": incidents,
+        "incident_count": incidents_qs.count(),
         "alert_count": alerts,
+        "people_count": people_count,
+        "incidents": incidents_qs[:5],
     }
 
     return render(request, "admin/dashboard.html", context)
@@ -161,34 +164,43 @@ def add_camera(request):
         location = request.POST["location"]
         video = request.FILES.get("video")
 
-        status = request.POST.get("status") == "True"
-
-        Camera.objects.create(
+        cam = Camera.objects.create(
             name=name,
             location=location,
             video=video,
-            status=status,
+            status="Safe",
             added_by=request.user
         )
 
+        if cam.video:
+            try:
+                count = detect_people(cam.video.path)
+                cam.people_count = count
+                if count > 25:
+                    cam.status = "Crowd Alert"
+                elif count > 15:
+                    cam.status = "Warning"
+                else:
+                    cam.status = "Safe"
+                cam.save()
+            except Exception:
+                pass
+
+        messages.success(request, "Camera added successfully")
         return redirect("/adminpanel/cameras/")
 
-    return render(request,"admin/add_camera.html")
+    return render(request, "admin/add_camera.html")
 
-def delete_camera(request, id):
 
-    cam = Camera.objects.get(id=id)
-
-    cam.delete()
-
-    return redirect('/adminpanel/cameras/')
 @login_required
 def delete_camera(request, id):
 
-    camera = Camera.objects.get(id=id)
+    camera = get_object_or_404(Camera, id=id)
     camera.delete()
+    messages.success(request, "Camera deleted successfully")
 
     return redirect("camera_list")
+
 
 
 # ===============================
@@ -302,32 +314,33 @@ def staff_dashboard(request):
 
     return render(request, "staff/dashboard.html", context)
 
-from .models import Camera
 from .ai_detector import detect_people
 
+@login_required
 def view_cameras(request):
 
     cameras = Camera.objects.all()
+    rescan = request.GET.get('rescan') == 'true'
 
     for cam in cameras:
+        if cam.video and (cam.people_count == 0 or rescan):
+            try:
+                count = detect_people(cam.video.path)
+                cam.people_count = count
 
-        if cam.video:
+                if count > 25:
+                    cam.status = "Crowd Alert"
+                elif count > 15:
+                    cam.status = "Warning"
+                else:
+                    cam.status = "Safe"
 
-            count = detect_people(cam.video.path)
+                cam.save()
+            except Exception:
+                pass
 
-            cam.people_count = count
-
-            if count > 25:
-                cam.status = "Crowd Alert"
-            elif count > 15:
-                cam.status = "Warning"
-            else:
-                cam.status = "Safe"
-
-            cam.save()
-
-    return render(request,"staff/cameras.html",{
-        "cameras":cameras
+    return render(request, "staff/cameras.html", {
+        "cameras": cameras
     })
 
 @login_required
@@ -403,7 +416,7 @@ def incident_detail(request, id):
 @login_required
 def resolve_incident(request, id):
 
-    incident = Incident.objects.get(id=id)
+    incident = get_object_or_404(Incident, id=id)
 
     incident.status = "resolved"
     incident.save()
@@ -411,8 +424,7 @@ def resolve_incident(request, id):
     messages.success(request, "Incident resolved")
 
     return redirect("authority_dashboard")
-from .models import Alert
-from django.shortcuts import get_object_or_404, redirect
+
 
 @login_required
 def resolve_alert(request, id):
@@ -420,7 +432,8 @@ def resolve_alert(request, id):
     alert = get_object_or_404(Alert, id=id)
 
     alert.status = "Resolved"
-
     alert.save()
+
+    messages.success(request, "Alert marked as resolved")
 
     return redirect("/authority/alerts/")

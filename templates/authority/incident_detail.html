@@ -103,11 +103,13 @@ Resolved
 
 <div class="border p-2">
 
-<iframe 
-src="{{incident.camera.camera_url}}" 
-width="100%" 
-height="300">
-</iframe>
+{% if incident.camera.video %}
+<video width="100%" height="300" controls class="rounded border">
+    <source src="{{ incident.camera.video.url }}" type="video/mp4">
+</video>
+{% else %}
+<p class="text-muted text-center p-3 mb-0">No video recording available for this camera</p>
+{% endif %}
 
 </div>
 
@@ -124,7 +126,7 @@ height="300">
 
 {% if incident.status != "resolved" %}
 
-<a href="/authority/resolve/{{incident.id}}/" 
+<a href="/authority/incident/resolve/{{incident.id}}/" 
 class="btn btn-success mt-3">
 
 Resolve Incident
